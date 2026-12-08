@@ -1,4 +1,5 @@
 
+
 name: Build ROG Game Space APK
 
 on:
@@ -23,6 +24,12 @@ jobs:
 
       - name: Extract project
         run: unzip ROG_Game_Space_Android_Project.zip -d source
+
+      - name: Set Java 17
+        run: |
+          cd source/ROG_Game_Space_Android
+          sed -i '/android {/a\    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }' app/build.gradle.kts
+          sed -i '/android {/a\    kotlinOptions { jvmTarget = "17" }' app/build.gradle.kts
 
       - name: Build APK
         run: |
